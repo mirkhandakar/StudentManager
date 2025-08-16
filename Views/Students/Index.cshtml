@@ -1,0 +1,58 @@
+﻿@model IEnumerable<StudentManager.Models.Student>
+
+@{
+    ViewData["Title"] = "Students";
+    var total = (int)(ViewData["TotalCount"] ?? 0);
+    var filtered = (int)(ViewData["FilteredCount"] ?? total);
+    var currentFilter = (string)ViewData["CurrentFilter"] ?? "";    
+}
+
+<h1>Students Management System</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add New Student</a>
+    <a asp-action="Over18" class="btn btn-secondary">Show Age &gt; 18</a>
+</p>
+
+<form asp-action="Index" method="get" class="mb-3">
+    <div class="input-group">
+        <input type="text"
+            name="searchingString"
+            value="@currentFilter"
+            class="form-control"
+            placeholder="Search by first or last name..." />
+        <button type="submit" class="btn btn-outline-secondary">Search</button>
+        <a asp-action="Index" class="btn btn-outline">Clear</a>
+    </div>
+</form>
+
+<p>
+    Showing <strong>@filtered</strong> of <stong>@total</stong> students.
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Age</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.FirstName</td>
+            <td>@item.LastName</td>
+            <td>@item.Email</td>
+            <td>@item.Age</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning me-1">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info me-1 text-white">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+
+        </tr>
+}
+    </tbody>
+</table>
